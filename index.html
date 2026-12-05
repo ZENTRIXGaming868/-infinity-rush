@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INFINITY RUSH</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(circle at center,#241052,#080318 75%);
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+.game{width:95%;max-width:430px}
+h1{color:#d7a5ff;text-shadow:0 0 20px #a000ff}
+.machine{
+background:#140b2e;
+border:3px solid #a34cff;
+border-radius:20px;
+padding:20px;
+box-shadow:0 0 30px #8a2be2;
+}
+.balance{font-size:20px;margin:15px}
+.slots{display:flex;gap:8px;justify-content:center}
+.slot{
+background:#fff;color:#170b30;
+border-radius:12px;
+font-size:48px;
+width:30%;padding:20px 0;
+}
+button{
+background:linear-gradient(90deg,#9b32ff,#e044ff);
+color:white;border:0;border-radius:12px;
+padding:15px 35px;font-size:20px;
+font-weight:bold;margin-top:20px;
+}
+#message{min-height:25px;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="game">
+<h1>INFINITY RUSH</h1>
+<div class="machine">
+<div class="balance">CREDITS: <span id="credits">1000</span></div>
+<div class="slots">
+<div class="slot" id="s1">⭐</div>
+<div class="slot" id="s2">🌙</div>
+<div class="slot" id="s3">💎</div>
+</div>
+<button onclick="spin()">SPIN</button>
+<div id="message">WELCOME TO INFINITY RUSH</div>
+</div>
+</div>
+<script>
+let credits=1000;
+const symbols=["⭐","🌙","💎","🚀","👑"];
+function spin(){
+if(credits<10){
+document.getElementById("message").textContent="NOT ENOUGH CREDITS";
+return;
+}
+credits-=10;
+let a=symbols[Math.floor(Math.random()*symbols.length)];
+let b=symbols[Math.floor(Math.random()*symbols.length)];
+let c=symbols[Math.floor(Math.random()*symbols.length)];
+document.getElementById("s1").textContent=a;
+document.getElementById("s2").textContent=b;
+document.getElementById("s3").textContent=c;
+if(a===b&&b===c){
+credits+=100;
+document.getElementById("message").textContent="JACKPOT! +100 CREDITS!";
+}else{
+document.getElementById("message").textContent="TRY AGAIN!";
+}
+document.getElementById("credits").textContent=credits;
+}
+</script>
+</body>
+</html>
